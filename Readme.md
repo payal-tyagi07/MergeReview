@@ -220,6 +220,32 @@ This starts: API (`:8000`), worker, Redis, Postgres + pgvector, MinIO, Prometheu
 
 ---
 
+## Phase 1: run the webhook service
+
+Create a local environment file from the example and set a webhook secret:
+
+```bash
+cp .env.example .env
+pip install -e ".[dev]"
+```
+
+Start the service:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The health check is available at `GET http://localhost:8000/healthz`. GitHub pull request webhooks should be sent to `POST http://localhost:8000/webhooks/github` with `X-Hub-Signature-256` set to `sha256=<HMAC-SHA256 of the raw body>`.
+
+Run tests and lint:
+
+```bash
+pytest
+ruff check .
+```
+
+---
+
 ## API endpoints
 
 | Method | Path | Description |
